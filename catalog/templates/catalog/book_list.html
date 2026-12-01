@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список книг</title>
+</head>
+<body>
+    <h1>Книги</h1>
+    <ul>
+        {% for book in books %}
+            <li><a href="/{{ book.pk }}/">{{ book.title }}</a> — {{ book.author.name }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
