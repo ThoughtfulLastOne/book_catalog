@@ -7,6 +7,7 @@
     <h1>{{ book.title }}</h1>
     <p>Автор: {{ book.author.name }}</p>
     <p>Год: {{ book.year }}</p>
-    <a href="{% url 'book_edit' book.pk %}">Редактировать</a>
+    <p><a href="{% url 'book_edit' book.pk %}">Редактировать</a></p>
+    <p><a href="{% url 'book_delete' book.pk %}">Удалить</a></p>
 </body>
 </html>

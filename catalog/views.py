@@ -31,3 +31,11 @@ def book_edit(request, pk):
     else:
         form = BookForm(instance=book)
     return render(request, 'catalog/book_form.html', {'form': form})
+
+def book_delete(request, pk):
+    book = get_object_or_404(Book, pk=pk)
+    if request.method == 'POST':
+        book.delete()
+        return redirect('book_list')
+    else:
+        return render(request, 'catalog/book_confirm_delete.html', {'book': book})
