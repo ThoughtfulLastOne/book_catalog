@@ -4,8 +4,15 @@ from .forms import BookForm
 
 
 def book_list(request):
+    q = request.GET.get('q')
     books = Book.objects.all()
-    return render(request, 'catalog/book_list.html', {'books': books})
+    year = request.GET.get('year')
+
+    if q:
+        books = books.filter(title__icontains=q)
+    if year:
+        books = books.filter(year=year)
+    return render(request, 'catalog/book_list.html', {'books': books, 'q': q, 'year': year})
 
 def book_detail(request, pk):
     book = get_object_or_404(Book, pk=pk)

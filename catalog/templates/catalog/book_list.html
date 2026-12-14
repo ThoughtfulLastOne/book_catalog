@@ -6,6 +6,11 @@
 <body>
     <h1>Книги</h1>
     <a href="{% url 'book_create' %}">Добавить книгу</a>
+    <form method="get">
+        <input type="text" name="q" value="{{ q }}" placeholder="Поиск по названию">
+        <input type="number" name="year" value="{{ year }}" placeholder="Год">
+        <button type="submit">Найти</button>
+    </form>
     <ul>
         {% for book in books %}
             <li><a href="/{{ book.pk }}/">{{ book.title }}</a> — {{ book.author.name }}</li>
