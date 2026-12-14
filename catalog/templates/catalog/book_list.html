@@ -5,6 +5,7 @@
 </head>
 <body>
     <h1>Книги</h1>
+    <a href="{% url 'book_create' %}">Добавить книгу</a>
     <ul>
         {% for book in books %}
             <li><a href="/{{ book.pk }}/">{{ book.title }}</a> — {{ book.author.name }}</li>
