@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Удаление книги</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}Удаление книги{% endblock %}
+
+{% block content %}
     <h1>{{ book.title }}</h1>
     <p>Автор: {{ book.author.name }}</p>
     <p>Год: {{ book.year }}</p>
@@ -12,5 +11,4 @@
         <button type="submit">Да, удалить</button>
     </form>
     <a href="{% url 'book_detail' book.pk %}">Отмена</a>
-</body>
-</html>
+{% endblock %}

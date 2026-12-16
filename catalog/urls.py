@@ -7,4 +7,5 @@ urlpatterns = [
     path('<int:pk>/', views.book_detail, name='book_detail'),
     path('<int:pk>/delete/', views.book_delete, name='book_delete'),
     path('<int:pk>/edit/', views.book_edit, name='book_edit'),
+    path('register/', views.register, name='register'),
 ]

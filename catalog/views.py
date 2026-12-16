@@ -1,3 +1,5 @@
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
 from django.core.paginator import Paginator
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Book
@@ -38,7 +40,11 @@ def book_create(request):
             return redirect('book_list')
     else:
         form = BookForm()
-    return render(request, 'catalog/book_form.html', {'form': form})
+    return render(
+        request,
+        'catalog/book_form.html',
+        {'form': form, 'is_edit': False}
+    )
 
 
 def book_edit(request, pk):
@@ -50,7 +56,11 @@ def book_edit(request, pk):
             return redirect('book_list')
     else:
         form = BookForm(instance=book)
-    return render(request, 'catalog/book_form.html', {'form': form})
+    return render(
+        request,
+        'catalog/book_form.html',
+        {'form': form, 'is_edit': True}
+    )
 
 
 def book_delete(request, pk):
@@ -64,3 +74,16 @@ def book_delete(request, pk):
             'catalog/book_confirm_delete.html',
             {'book': book}
         )
+
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)  # сразу войти после регистрации
+            return redirect('book_list')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'registration/register.html', {'form': form})

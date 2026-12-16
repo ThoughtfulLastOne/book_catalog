@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Список книг</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}Список книг{% endblock %}
+
+{% block content %}
     <h1>Книги</h1>
     <a href="{% url 'book_create' %}">Добавить книгу</a>
     <form method="get">
@@ -25,5 +24,4 @@
             <a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}{% if year %}&year={{ year }}{% endif %}">Вперёд</a>
         {% endif %}
     {% endif %}
-</body>
-</html>
+{% endblock %}

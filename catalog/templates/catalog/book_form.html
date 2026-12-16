@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Добавить книгу</title>
-</head>
-<body>
-    <h1>Добавить книгу</h1>
+{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}Редактирование книги{% else %}Добавление книги{% endif %}{% endblock %}
+
+{% block content %}
+    <h1>{% if is_edit %}Редактировать книгу{% else %}Добавить книгу{% endif %}</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Сохранить</button>
     </form>
-</body>
-</html>
+{% endblock %}
