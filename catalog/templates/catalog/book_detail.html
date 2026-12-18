@@ -6,6 +6,9 @@
     <h1>{{ book.title }}</h1>
     <p>Автор: {{ book.author.name }}</p>
     <p>Год: {{ book.year }}</p>
-    <p><a href="{% url 'book_edit' book.pk %}">Редактировать</a></p>
-    <p><a href="{% url 'book_delete' book.pk %}">Удалить</a></p>
+    <p>Добавил: {{ book.created_by }}</p>
+    {% if user == book.created_by or user.is_superuser %}
+        <p><a href="{% url 'book_edit' book.pk %}">Редактировать</a></p>
+        <p><a href="{% url 'book_delete' book.pk %}">Удалить</a></p>
+    {% endif %}
 {% endblock %}
