@@ -94,3 +94,12 @@ class BookPermissionsTest(TestCase):
         self.client.login(username='other', password='testpass123')
         response = self.client.get(reverse('book_delete', args=[self.book.pk]))
         self.assertEqual(response.status_code, 403)
+
+
+class BookDetailTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_detail_404(self):
+        response = self.client.get(reverse('book_detail', args=[404]))
+        self.assertEqual(response.status_code, 404)
